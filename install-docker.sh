@@ -23,3 +23,4 @@ sudo sh -c "curl -L https://raw.githubusercontent.com/docker/compose/${COMPOSE_V
 printf '\nDocker Compose installed successfully\n\n'
 docker-compose -v
 
+sudo rm -f /etc/bash_completion.d/docker-compose
