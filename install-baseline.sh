@@ -79,7 +79,7 @@ apt-get install -y python3 git
 # Optional list excludes unavailable packages and packages with no installation candidate.
 selected=()
 for pkg in "${packages[@]}"; do
-    candidate=$(LC_ALL=C apt-cache policy "$pkg" | awk '/Candidate:/ {print $2; exit}')
+    candidate=$(LC_ALL=C apt-cache policy "$pkg" | awk '/^[[:space:]]*Candidate:/ && !found {print $2; found=1}')
     if [[ -n $candidate && $candidate != '(none)' ]]; then
         selected+=("$pkg")
     else
