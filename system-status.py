@@ -288,7 +288,7 @@ def dashboard(demo, records, present, unreadable, width, color, ascii_mode=False
             rows.extend(['',paint(clip('Warning: active timer differs from target window.',n),'warn')])
         return rows
     print()
-    title=f'{host} - | SYSTEM STATUS'; date=now.strftime('%a %Y-%m-%d %H:%M:%S')
+    title=f'{host} | SYSTEM STATUS'; date=now.strftime('%a %Y-%m-%d %H:%M:%S')
     print(paint(clip(title,width),'cyan',True))
     print(paint(clip(date+'  |  '+version+('  |  DEMO DATA' if demo else ''),width),'muted'))
     print(paint(hz*width,'cyan'))
